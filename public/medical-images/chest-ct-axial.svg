@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <rect width="640" height="480" fill="#000000"/>
+  <defs>
+    <radialGradient id="lungA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0d0d0d"/>
+      <stop offset="85%" stop-color="#1b1b1b"/>
+      <stop offset="100%" stop-color="#2a2a2a"/>
+    </radialGradient>
+    <radialGradient id="heartA" cx="45%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#c2c2c2"/>
+      <stop offset="65%" stop-color="#888888"/>
+      <stop offset="100%" stop-color="#555555"/>
+    </radialGradient>
+  </defs>
+  <!-- Grid dividers -->
+  <line x1="320" y1="0" x2="320" y2="480" stroke="#1e293b" stroke-width="2"/>
+  <line x1="0" y1="240" x2="640" y2="240" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Slice 1 (Top-Left): Upper Thorax / Great Vessels -->
+  <g transform="translate(160,120) scale(0.42)">
+    <ellipse cx="0" cy="0" rx="200" ry="165" fill="#262626" stroke="#444" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="184" ry="148" fill="#121212"/>
+    <path d="M -22 -115 C -90 -120, -160 -65, -162 10 C -164 85, -105 125, -35 115 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <path d="M 22 -115 C 90 -120, 160 -65, 162 10 C 164 85, 105 125, 35 115 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <circle cx="-18" cy="-22" r="22" fill="#d4d4d4"/><circle cx="24" cy="-12" r="18" fill="#bcbcbc"/>
+    <rect x="-20" y="-152" width="40" height="16" rx="5" fill="#e5e5e5"/>
+    <path d="M -24 115 Q 0 105 24 115 L 18 152 Q 0 160 -18 152 Z" fill="#ececec"/>
+  </g>
+
+  <!-- Slice 2 (Top-Right): Mid-Thorax / Aortic Root & LAD -->
+  <g transform="translate(480,120) scale(0.42)">
+    <ellipse cx="0" cy="0" rx="210" ry="172" fill="#282828" stroke="#444" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="194" ry="155" fill="#121212"/>
+    <path d="M -24 -120 C -95 -125, -168 -70, -170 15 C -172 90, -110 132, -36 120 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <path d="M 24 -120 C 95 -125, 168 -70, 170 15 C 172 90, 110 132, 36 120 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <path d="M -12 -55 C -52 -50, -70 -5, -55 40 C -40 80, 20 90, 50 55 C 70 30, 60 -30, 20 -50 Z" fill="url(#heartA)" stroke="#a0a0a0" stroke-width="2"/>
+    <circle cx="12" cy="-18" r="18" fill="#e0e0e0"/>
+    <path d="M 5 -18 Q -28 -10 -45 20" stroke="#f0f0f0" stroke-width="4" fill="none"/>
+    <rect x="-20" y="-158" width="40" height="16" rx="5" fill="#e5e5e5"/>
+    <path d="M -24 120 Q 0 110 24 120 L 18 158 Q 0 166 -18 158 Z" fill="#ececec"/>
+  </g>
+
+  <!-- Slice 3 (Bottom-Left): Four-Chamber Cardiac View -->
+  <g transform="translate(160,360) scale(0.42)">
+    <ellipse cx="0" cy="0" rx="212" ry="175" fill="#282828" stroke="#444" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="196" ry="158" fill="#121212"/>
+    <path d="M -24 -122 C -96 -128, -170 -72, -172 15 C -174 92, -112 135, -38 122 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <path d="M 24 -122 C 96 -128, 170 -72, 172 15 C 174 92, 112 135, 38 122 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <path d="M -18 -60 C -62 -52, -82 0, -64 50 C -45 92, 28 102, 62 62 C 84 34, 72 -34, 24 -56 Z" fill="url(#heartA)" stroke="#a8a8a8" stroke-width="2"/>
+    <line x1="-22" y1="-35" x2="18" y2="55" stroke="#555" stroke-width="6"/>
+    <line x1="-55" y1="15" x2="55" y2="-5" stroke="#555" stroke-width="5"/>
+    <rect x="-20" y="-160" width="40" height="16" rx="5" fill="#e5e5e5"/>
+    <path d="M -24 122 Q 0 112 24 122 L 18 160 Q 0 168 -18 160 Z" fill="#ececec"/>
+  </g>
+
+  <!-- Slice 4 (Bottom-Right): Lower Cardiac / Diaphragmatic Dome -->
+  <g transform="translate(480,360) scale(0.42)">
+    <ellipse cx="0" cy="0" rx="210" ry="170" fill="#262626" stroke="#444" stroke-width="6"/>
+    <ellipse cx="0" cy="0" rx="194" ry="154" fill="#121212"/>
+    <path d="M -28 -118 C -95 -122, -165 -68, -168 15 C -170 88, -110 128, -40 118 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <path d="M 28 -118 C 95 -122, 165 -68, 168 15 C 170 88, 110 128, 40 118 Z" fill="url(#lungA)" stroke="#383838" stroke-width="3"/>
+    <ellipse cx="-25" cy="10" rx="68" ry="52" fill="#4f4f4f" opacity="0.85"/>
+    <path d="M 10 -45 C -25 -40, -40 -5, -28 32 C -15 62, 32 70, 56 42 C 72 20, 62 -25, 32 -42 Z" fill="url(#heartA)" stroke="#9a9a9a" stroke-width="2"/>
+    <rect x="-20" y="-155" width="40" height="16" rx="5" fill="#e5e5e5"/>
+    <path d="M -24 118 Q 0 108 24 118 L 18 155 Q 0 163 -18 155 Z" fill="#ececec"/>
+  </g>
+</svg>

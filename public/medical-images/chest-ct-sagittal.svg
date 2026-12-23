@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480">
+  <rect width="640" height="480" fill="#000000"/>
+  <line x1="320" y1="0" x2="320" y2="480" stroke="#1e293b" stroke-width="2"/>
+  <line x1="0" y1="240" x2="640" y2="240" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Slice 1: Left Lateral Sagittal -->
+  <g transform="translate(160,120) scale(0.42)">
+    <path d="M -110 -175 L 100 -175 L 120 175 L -130 175 Z" fill="#1e1e1e" stroke="#3a3a3a" stroke-width="4"/>
+    <path d="M -90 -140 C -20 -145, 60 -125, 70 -30 C 78 40, 55 105, -45 110 C -90 110, -100 50, -90 -140 Z" fill="#101010" stroke="#353535" stroke-width="3"/>
+    <path d="M -92 -40 C -50 -55, 0 -30, 5 35 C 8 85, -45 105, -90 90 Z" fill="#8f8f8f" stroke="#b5b5b5" stroke-width="2"/>
+    <path d="M -110 112 Q -20 80 70 125" stroke="#858585" stroke-width="6" fill="none"/>
+  </g>
+
+  <!-- Slice 2: Mid-Sagittal / Sternum & Thoracic Spine -->
+  <g transform="translate(480,120) scale(0.42)">
+    <path d="M -110 -175 L 100 -175 L 120 175 L -130 175 Z" fill="#1e1e1e" stroke="#3a3a3a" stroke-width="4"/>
+    <path d="M -90 -140 C -20 -145, 60 -125, 70 -30 C 78 40, 55 105, -45 110 C -90 110, -100 50, -90 -140 Z" fill="#101010" stroke="#353535" stroke-width="3"/>
+    <path d="M -108 -135 L -102 45" stroke="#e2e2e2" stroke-width="10" stroke-linecap="round"/>
+    <path d="M -94 -40 C -50 -55, 0 -30, 5 35 C 8 85, -45 105, -90 90 Z" fill="#9a9a9a" stroke="#bcbcbc" stroke-width="2"/>
+    <path d="M -60 -15 Q -30 0 -24 40" stroke="#e8e8e8" stroke-width="3.5" fill="none"/>
+    <g fill="#dcdcdc">
+      <rect x="76" y="-150" width="24" height="22" rx="3"/><rect x="78" y="-120" width="24" height="22" rx="3"/>
+      <rect x="80" y="-90" width="24" height="22" rx="3"/><rect x="82" y="-60" width="24" height="22" rx="3"/>
+      <rect x="82" y="-30" width="24" height="22" rx="3"/><rect x="80" y="0" width="24" height="22" rx="3"/>
+      <rect x="78" y="30" width="24" height="22" rx="3"/><rect x="74" y="60" width="24" height="22" rx="3"/>
+    </g>
+    <path d="M -110 112 Q -20 80 70 125" stroke="#858585" stroke-width="6" fill="none"/>
+  </g>
+
+  <!-- Slice 3: Right Parasagittal -->
+  <g transform="translate(160,360) scale(0.42)">
+    <path d="M -110 -175 L 100 -175 L 120 175 L -130 175 Z" fill="#1e1e1e" stroke="#3a3a3a" stroke-width="4"/>
+    <path d="M -90 -140 C -20 -145, 60 -125, 70 -30 C 78 40, 55 105, -45 110 C -90 110, -100 50, -90 -140 Z" fill="#101010" stroke="#353535" stroke-width="3"/>
+    <path d="M -78 -30 C -45 -42, -10 -20, -6 25 C -4 62, -40 78, -75 68 Z" fill="#7c7c7c"/>
+    <path d="M -110 112 Q -20 80 70 125" stroke="#858585" stroke-width="6" fill="none"/>
+  </g>
+
+  <!-- Slice 4: Right Lateral Sagittal -->
+  <g transform="translate(480,360) scale(0.42)">
+    <path d="M -110 -175 L 100 -175 L 120 175 L -130 175 Z" fill="#1e1e1e" stroke="#3a3a3a" stroke-width="4"/>
+    <path d="M -85 -135 C -15 -140, 55 -120, 65 -25 C 72 45, 50 100, -40 105 C -85 105, -95 45, -85 -135 Z" fill="#101010" stroke="#353535" stroke-width="3"/>
+    <path d="M -110 112 Q -20 80 70 125" stroke="#858585" stroke-width="6" fill="none"/>
+  </g>
+</svg>
