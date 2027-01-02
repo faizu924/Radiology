@@ -51,7 +51,62 @@ export const Navbar = () => {
         ? notifications
         : notifications.filter((n) => n.category === notifFilter);
     return (<>
-      <header className={`sticky top-3 z-40 mx-auto max-w-[1440px] px-4 sm:px-6 transition-all duration-200 ${scrolledDown ? '-translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'}`}>
+      {/* Mobile-only Logo & Three-Line Hamburger Button (top and bottom headers hidden on mobile) */}
+      <div className="md:hidden fixed top-3 left-3 right-3 z-50 flex items-center justify-between pointer-events-none" style={{ top: 'max(0.75rem, env(safe-area-inset-top))' }}>
+        <div onClick={() => setActiveModule('dashboard')} className="pointer-events-auto flex flex-col items-center justify-center px-2.5 py-1.5 rounded-xl border border-slate-200/90 bg-white/95 backdrop-blur shadow-md cursor-pointer">
+          <img src="/bloomlife-logo.png" alt="BloomLife Hospital" className="h-7 object-contain"/>
+          <span className="mt-0.5 whitespace-nowrap text-[9px] font-bold uppercase leading-none tracking-[0.16em] text-slate-600">
+            Radiology Portal
+          </span>
+        </div>
+        <button onClick={() => setMobileMenuOpen((o) => !o)} className="pointer-events-auto p-2.5 rounded-xl border border-slate-200 bg-white/95 backdrop-blur shadow-md text-slate-700 hover:text-slate-900 cursor-pointer" aria-label="Toggle Menu">
+          {mobileMenuOpen ? <X className="w-5 h-5"/> : <Menu className="w-5 h-5"/>}
+        </button>
+      </div>
+
+      {mobileMenuOpen && (<div className="md:hidden fixed inset-0 z-40 bg-slate-900/25 backdrop-blur-[1px]" onClick={() => setMobileMenuOpen(false)}>
+          <div className="absolute right-3 left-3 top-16 bg-white border border-slate-200 rounded-2xl shadow-xl p-3 space-y-3 max-h-[82vh] overflow-y-auto" style={{ top: 'calc(max(0.75rem, env(safe-area-inset-top)) + 3rem)' }} onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between px-2 pb-2 border-b border-slate-100">
+              <div onClick={() => {
+                setActiveModule('dashboard');
+                setMobileMenuOpen(false);
+            }} className="flex items-center gap-2 cursor-pointer">
+                <img src="/bloomlife-logo.png" alt="BloomLife Hospital" className="h-7 object-contain"/>
+              </div>
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 border border-sky-200/70">
+                {currentUser.role}
+              </span>
+            </div>
+
+            <nav className="grid grid-cols-1 gap-1">
+              {NAV_ITEMS.map((item) => {
+                const active = activeModule === item.key;
+                return (<button key={item.key} onClick={() => {
+                        setActiveModule(item.key);
+                        setMobileMenuOpen(false);
+                    }} className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-sm font-medium cursor-pointer ${active ? 'bg-sky-100 text-sky-800' : 'text-slate-700 hover:bg-slate-50'}`}>
+                    {item.icon}
+                    <span>{item.label}</span>
+                  </button>);
+            })}
+            </nav>
+
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 px-1">
+              <div className="text-xs text-slate-600">
+                <span className="font-semibold text-slate-900">{currentUser.name}</span>
+                {unreadCount > 0 && <span className="ml-2 text-rose-600 font-semibold">({unreadCount} alerts)</span>}
+              </div>
+              <button onClick={() => {
+                resetDemoData();
+                setMobileMenuOpen(false);
+            }} className="text-xs text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg font-medium cursor-pointer">
+                Reset Demo
+              </button>
+            </div>
+          </div>
+        </div>)}
+
+      <header className={`hidden md:block sticky top-3 z-40 mx-auto max-w-[1440px] px-4 sm:px-6 transition-all duration-200 ${scrolledDown ? '-translate-y-24 opacity-0 pointer-events-none' : 'translate-y-0 opacity-100'}`}>
       <div className="bg-white/95 backdrop-blur border border-slate-200/90 rounded-2xl shadow-sm px-4 py-2 flex items-center justify-between gap-3">
         {/* Left: Hospital Logo & Name */}
         <div onClick={() => setActiveModule('dashboard')} className="flex h-12 w-[165px] flex-col items-center justify-center shrink-0 cursor-pointer sm:w-[180px]">
@@ -210,8 +265,8 @@ export const Navbar = () => {
         </div>)}
       </header>
 
-      {/* Bottom Floating Navigation Bar (appears when scrolling down, hides when scrolling up) */}
-      <div className={`fixed bottom-4 left-1/2 -translate-x-1/2 z-40 transition-all duration-200 ${scrolledDown ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
+      {/* Bottom Floating Navigation Bar (tablet/desktop only; hidden on mobile) */}
+      <div className={`hidden md:block fixed bottom-4 left-1/2 -translate-x-1/2 z-40 transition-all duration-200 ${scrolledDown ? 'translate-y-0 opacity-100' : 'translate-y-20 opacity-0 pointer-events-none'}`}>
         <nav className="flex items-center gap-1 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl shadow-lg p-1.5">
           {NAV_ITEMS.map((item) => {
             const active = activeModule === item.key;
